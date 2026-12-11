@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вгадай країну за новорічною традицією</title>
+<meta name="claude:search" content="Новорічний квіз із 15 питань: треба вгадати країну за її різдвяною чи новорічною традицією. Після кожної відповіді розказано, як виникла традиція. Наприкінці результат залежить від кількості правильних відповідей: Грінч, святкова реклама чи робота в Санти. Бордово-молочно-зелене оформлення з мальованими козочками, гірляндою й ялиновими гілочками.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#5a0f1a;--wine-d:#3a0810;--cream:#fbf3e4;--ink:#3a0810;--green:#2f6b3f;--red:#a3182b;--line:#e3cfae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#7a1626 0,var(--wine) 45%,var(--wine-d) 100%) fixed;background-color:var(--wine);color:var(--cream);font-family:Manrope,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.8}
+.deco svg{position:absolute}
+.fl{left:-16px;top:60px;width:150px;transform:rotate(18deg)}
+.fr{right:-16px;bottom:70px;width:150px;transform:scaleX(-1) rotate(-14deg)}
+.gl{left:0;bottom:0;width:100%;height:64px}
+.gv{position:absolute;top:0;bottom:0;width:14px;background:radial-gradient(circle at 7px 10px,#ffd36e 4.5px,transparent 5.5px) 0 0/14px 48px,radial-gradient(circle at 7px 34px,#ff7b7b 4.5px,transparent 5.5px) 0 0/14px 48px,linear-gradient(#1d4a2b,#1d4a2b) 6px 0/2px 100% no-repeat}
+.gvl{left:2px}.gvr{right:2px}
+.hd{display:none;opacity:.4}
+body.first .hd{display:block}
+body.first .fl,body.first .fr{width:280px}
+.hero{text-align:center}.hero p{margin:0 auto 4px}
+.frame{position:relative;width:220px;height:270px;margin:44px auto 22px}
+.oval{position:relative;width:100%;height:100%;border-radius:50%;background:#f3e8d0;overflow:hidden;border:3px dotted #c8202f;box-shadow:0 0 0 6px #fbf3e4,0 0 0 11px #c8202f;display:flex;align-items:flex-end;justify-content:center}
+.oval .goat{width:210px;height:210px;margin-bottom:-18px}
+.bow{position:absolute;left:50%;top:-44px;width:130px;height:65px;margin-left:-65px}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:var(--wine-d)}
+#top div{max-width:560px;margin:0 auto}
+#top p{margin:0 0 6px;font-size:14px;font-weight:600}
+.track{height:10px;border-radius:5px;background:#6d2430;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--cream);border-radius:5px;transition:width .35s}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:78px 18px 90px}
+h1,h2{font-weight:800;line-height:1.15;margin:0 0 12px}
+h1{font-size:34px}h2{font-size:26px}
+.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:24px 20px;position:relative}
+.hero{padding:0}
+.hero p{max-width:34em}
+.goat{display:block;width:130px;height:130px}
+.peek{position:absolute;right:8px;top:-70px;width:96px;height:96px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 22px;background:var(--green);color:#fff;cursor:pointer;margin-top:16px;min-height:48px}
+.hero .btn{background:var(--cream);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{font:inherit;font-weight:600;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px 16px;min-height:50px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:#efe2c6;border-left:6px solid var(--green)}
+.fb.no{border-left-color:var(--red)}
+.res{text-align:center}
+.res svg.art{width:200px;max-width:70%;height:auto;margin:0 auto 8px;display:block}
+.res .score{font-weight:800;font-size:15px;margin:0 0 10px}
+.jobs{text-align:left;margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.jobs li{padding:10px 14px;background:#efe2c6;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g" viewBox="0 0 120 120"><g stroke="#3a0810" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M45 70L38 124H82L75 70z" fill="#fbf3e4"/><ellipse cx="50" cy="104" rx="5" ry="8" fill="#d9cbb2" stroke="none" opacity=".7"/><ellipse cx="72" cy="112" rx="4" ry="7" fill="#d9cbb2" stroke="none" opacity=".7"/>
+<path d="M46 36C28 32 20 14 32 3C36 14 44 22 54 30z" fill="#c9a36a"/><path d="M74 36C92 32 100 14 88 3C84 14 76 22 66 30z" fill="#c9a36a"/>
+<path d="M29 12l9 2M31 20l9 3M91 12l-9 2M89 20l-9 3" stroke-width="2"/>
+<path d="M38 52C26 54 8 62 6 74C18 78 34 66 42 58z" fill="#fbf3e4"/><path d="M82 52C94 54 112 62 114 74C102 78 86 66 78 58z" fill="#fbf3e4"/>
+<path d="M36 58C24 60 14 66 13 71C22 71 32 64 38 60z" fill="#f2b3ad" stroke="none"/><path d="M84 58C96 60 106 66 107 71C98 71 88 64 82 60z" fill="#f2b3ad" stroke="none"/>
+<path d="M40 32Q60 24 80 32Q88 48 79 70Q73 88 65 91L55 91Q47 88 41 70Q32 48 40 32z" fill="#fbf3e4"/>
+<circle cx="44" cy="66" r="6" fill="#f2a1a1" stroke="none" opacity=".8"/><circle cx="76" cy="66" r="6" fill="#f2a1a1" stroke="none" opacity=".8"/>
+<circle cx="50" cy="54" r="4.2" fill="#3a0810"/><circle cx="70" cy="54" r="4.2" fill="#3a0810"/><circle cx="51.4" cy="52.8" r="1.2" fill="#fff" stroke="none"/><circle cx="71.4" cy="52.8" r="1.2" fill="#fff" stroke="none"/>
+<path d="M54 84Q60 80 66 84Q60 90 54 84z" fill="#3a0810"/><path d="M60 88v3M52 94Q60 100 68 94" fill="none" stroke-width="1.8"/>
+<path d="M56 98Q60 114 64 98z" fill="#efe2c6"/></g></symbol>
+<symbol id="h" viewBox="0 0 120 120"><path d="M46 38L60 12L74 38z" fill="#2f6b3f" stroke="#1d4a2b" stroke-width="1.4" stroke-linejoin="round"/><path d="M52 28Q60 32 68 25" fill="none" stroke="#c8202f" stroke-width="2"/><circle cx="55" cy="33" r="2" fill="#f0b429"/><circle cx="66" cy="31" r="2" fill="#c8202f"/><circle cx="60" cy="22" r="2" fill="#fbf3e4"/><path d="M60 0l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7L50 7.5 57 7z" fill="#f0b429"/></symbol>
+<symbol id="bow" viewBox="0 0 120 60"><path d="M60 30C40 -4 8 2 10 24C12 46 44 44 60 30z" fill="#c8202f"/><path d="M60 30C80 -4 112 2 110 24C108 46 76 44 60 30z" fill="#c8202f"/><path d="M56 36L40 58L52 54L58 60zM64 36L80 58L68 54L62 60z" fill="#a3182b"/><rect x="52" y="22" width="16" height="16" rx="5" fill="#a3182b"/></symbol>
+<symbol id="holly" viewBox="0 0 60 40"><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-25 20 20)" fill="#2f6b3f"/><ellipse cx="40" cy="20" rx="16" ry="7" transform="rotate(25 40 20)" fill="#2f6b3f"/><circle cx="30" cy="24" r="4" fill="#c8202f"/><circle cx="35" cy="28" r="4" fill="#c8202f"/></symbol>
+<symbol id="cane" viewBox="0 0 30 80"><path d="M8 78V24C8 6 26 6 26 22" fill="none" stroke="#fbf3e4" stroke-width="7" stroke-linecap="round"/><path d="M8 78V24C8 6 26 6 26 22" fill="none" stroke="#c8202f" stroke-width="7" stroke-dasharray="6 7"/></symbol>
+<symbol id="s" viewBox="0 0 120 120"><path d="M38 98Q60 110 82 98L84 110Q60 124 36 110Z" fill="#2f6b3f"/><path d="M74 112l8 16h12l-6-18z" fill="#2f6b3f"/></symbol>
+<symbol id="p" viewBox="0 0 120 120"><path d="M60 96L100 88" stroke="#1d4a2b" stroke-width="3" stroke-linecap="round"/><path d="M72 93l4-12M82 91l4-12M92 89l4-12M72 93l4 10M82 91l4 10M92 89l4 10" stroke="#2f6b3f" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="94" r="3" fill="#c8202f"/><circle cx="88" cy="92" r="3" fill="#c8202f"/><path d="M58 96l-6 10 6-3 6 5z" fill="#c8202f"/></symbol>
+<symbol id="fir" viewBox="0 0 160 70"><path d="M4 36L156 34" stroke="#1d4a2b" stroke-width="4" stroke-linecap="round"/><path d="M24 35l12-24M24 35l12 24M48 35l12-26M48 35l12 26M72 35l12-26M72 35l12 26M96 35l12-24M96 35l12 24M120 35l12-20M120 35l12 20" stroke="#2f6b3f" stroke-width="5" stroke-linecap="round"/><g fill="#c8202f"><circle cx="40" cy="38" r="4"/><circle cx="82" cy="30" r="4"/><circle cx="112" cy="40" r="4"/></g></symbol>
+</defs></svg>
+<div class="deco" aria-hidden="true">
+<div class="gv gvl"></div><div class="gv gvr"></div>
+<svg class="hd" style="left:5%;top:11%;width:100px;transform:rotate(-18deg)" viewBox="0 0 120 60"><use href="#bow" width="120" height="60"/></svg>
+<svg class="hd" style="right:4%;top:44%;width:110px;transform:rotate(16deg)" viewBox="0 0 120 60"><use href="#bow" width="120" height="60"/></svg>
+<svg class="hd" style="left:3%;bottom:17%;width:90px;transform:rotate(12deg)" viewBox="0 0 120 60"><use href="#bow" width="120" height="60"/></svg>
+<svg class="hd" style="right:7%;top:12%;width:72px" viewBox="0 0 60 40"><use href="#holly" width="60" height="40"/></svg>
+<svg class="hd" style="left:6%;top:50%;width:64px;transform:rotate(-20deg)" viewBox="0 0 60 40"><use href="#holly" width="60" height="40"/></svg>
+<svg class="hd" style="right:20%;bottom:12%;width:34px;transform:rotate(20deg)" viewBox="0 0 30 80"><use href="#cane" width="30" height="80"/></svg>
+<svg class="hd" style="left:26%;top:3%;width:30px;transform:rotate(-15deg)" viewBox="0 0 30 80"><use href="#cane" width="30" height="80"/></svg>
+<svg class="fl" viewBox="0 0 160 70"><use href="#fir" width="160" height="70"/></svg>
+<svg class="fr" viewBox="0 0 160 70"><use href="#fir" width="160" height="70"/></svg>
+<svg class="gl" viewBox="0 0 600 64" preserveAspectRatio="xMidYMax slice"><path d="M0 8Q75 40 150 12T300 12T450 12T600 8" fill="none" stroke="#1d4a2b" stroke-width="2.5"/><g id="b"><circle cx="40" cy="26" r="7" fill="#ffd36e"/><circle cx="100" cy="30" r="7" fill="#ff7b7b"/><circle cx="160" cy="19" r="7" fill="#fbf3e4"/><circle cx="220" cy="22" r="7" fill="#ffd36e"/><circle cx="280" cy="22" r="7" fill="#ff7b7b"/></g><use href="#b" x="260"/><circle cx="560" cy="24" r="7" fill="#fbf3e4"/></svg>
+</div>
+<div id="top" hidden><div><p id="lbl"></p><div class="track"><i id="bar"></i></div></div></div>
+<main id="app"></main>
+<script>
+const Q=[
+["Де діти перед днем святого Миколая виставляють за двері начищене взуття?","Німеччина",["Японія","Бразилія","Єгипет"],"Традиція йде від єпископа Миколая з Мір Лікійських (IV століття), який, за легендою, потайки допомагав бідним. Звідси звичай знаходити вранці у взутті подарунки."],
+["Де в Святвечір нічого не позичають, щоб не віддати щастя?","Польща",["Іспанія","Австралія","Японія"],"За однією з версій, звичай родом із давніх народних вірувань: що виносиш із хати в цей вечір, те виносиш разом із достатком."],
+["Де Різдво святкують влітку й дарують пляжні рушники?","Австралія",["Норвегія","Канада","Чехія"],"Різдво привезли британські поселенці наприкінці XVIII століття. Грудень там літній, тож зимові звичаї поступово змінилися пляжем і барбекю."],
+["Де за святвечірнім столом лишають місце для несподіваного гостя?","Польща",["Австралія","Бразилія","Японія"],"Витоки в давній гостинності: за переказом, у цей вечір до хати може прийти подорожній, і відмовити йому не можна."],
+["Де перед Різдвом стоять черги за лотерейними квитками?","Іспанія",["Австралія","Норвегія","Японія"],"Різдвяну лотерею «Ель Гордо» проводять із 1812 року. Її запровадили в Кадісі, щоб поповнити державну казну."],
+["Де на Новий рік б’ють у дзвони 108 разів?","Японія",["Іспанія","Бразилія","Норвегія"],"Звичай прийшов із буддизму. Число 108 пов’язують із людськими спокусами, від яких дзвін символічно очищає перед новим роком."],
+["Де на Новий рік б’ють старий посуд біля дверей друзів?","Данія",["Бразилія","Японія","Австралія"],"Точне походження невідоме. За однією з версій, так показують дружбу й бажають удачі: розбите вважається знаком добра."],
+["Де першим гостем у домі на Новий рік має бути той, хто принесе вугілля на щастя?","Шотландія",["Іспанія","Чилі","Канада"],"За однією з версій, звичай ішов іще з часів вікінгів: чужинець біля порога був небезпечним, тож першим мав зайти знайомий із добрими дарами."],
+["Де опівночі спалюють опудала, що символізують старий рік?","Еквадор",["Фінляндія","Єгипет","Японія"],"За однією з версій, звичай виник у Гуаякілі наприкінці XIX століття під час епідемії жовтої пропасті, а згодом став символічним спаленням старого року."],
+["Де на Новий рік ворожать на розплавленому олові?","Фінляндія",["Бразилія","Кенія","Австралія"],"Ворожіння на розплавленому металі знали в Північній Європі століттями. Олово прийшло на заміну свинцю, який виявився шкідливим."],
+["Де на Новий рік вдягають біле й перестрибують через сім хвиль?","Бразилія",["Австралія","Польща","Японія"],"Звичай пов’язаний з афробразильськими релігіями, де богиню моря Ємандже вшановують на узбережжі в білому одязі."],
+["Де в новорічному пирозі ховають монетку на щастя?","Греція",["Японія","Єгипет","Канада"],"Пиріг василопіту приписують святому Василю Великому: за легендою, він наказав заховати монети у хліб, щоб роздати їх бідним."],
+["Де в Святвечір прийнято дарувати книжки й читати до пізньої ночі?","Ісландія",["Бразилія","Єгипет","Австралія"],"Традиція склалася під час Другої світової. Імпорт обмежили, а папір був без обмежень, тож книжки стали головним подарунком."],
+["Де мандрівники опівночі обходять квартал із порожньою валізою?","Колумбія",["Фінляндія","Норвегія","Єгипет"],"Це відносно нове повір’я Латинської Америки. Точний початок невідомий, але валіза символізує бажання подорожувати наступного року."],
+["Де опівночі стрибають зі стільців, щоб «увійти» в новий рік?","Данія",["Іспанія","Канада","Австралія"],"Точне походження невідоме. Стрибок символізує, що в новий рік входять буквально з розбігу, а поки не спустишся зі стільця, удача не приходить."]
+];
+const N=Q.length,app=document.getElementById("app"),top_=document.getElementById("top");
+let i=0,sc=0,done=false;
+const $=s=>document.querySelector(s);
+function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function goat(v,cls){return '<svg class="goat '+(cls||"")+'" viewBox="0 0 120 120" aria-hidden="true"><use href="#g"/>'+(v==1?'<use href="#h"/>':"")+(v==2?'<use href="#s"/>':"")+(v==3?'<use href="#p"/>':"")+'</svg>'}
+const GR='<svg class="art" viewBox="0 0 140 150" role="img" aria-label="Буркотливе зелене створіння"><path d="M30 62L8 28l40 14zM110 62l22-34-40 14z" fill="#4f9a4a"/><circle cx="70" cy="88" r="52" fill="#6bb35a"/><path d="M40 70l24 9M100 70l-24 9" stroke="#1f3d1c" stroke-width="6" stroke-linecap="round"/><ellipse cx="53" cy="88" rx="9" ry="6" fill="#f2d95c"/><ellipse cx="87" cy="88" rx="9" ry="6" fill="#f2d95c"/><rect x="51" y="82" width="4" height="12" rx="2" fill="#1f3d1c"/><rect x="85" y="82" width="4" height="12" rx="2" fill="#1f3d1c"/><path d="M50 122q20-14 40 0" stroke="#1f3d1c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';
+const TR='<svg class="art" viewBox="0 0 220 150" role="img" aria-label="Козочка в шапці біля святкової вантажівки"><use href="#g" x="56" y="-4" width="86" height="86"/><use href="#h" x="56" y="-4" width="86" height="86"/><rect x="10" y="66" width="120" height="50" rx="8" fill="#c8202f"/><path d="M130 82h36l22 20v14h-58z" fill="#a3182b"/><rect x="138" y="88" width="22" height="14" rx="3" fill="#fbf3e4"/><circle cx="48" cy="120" r="14" fill="#3a0810"/><circle cx="160" cy="120" r="14" fill="#3a0810"/><circle cx="48" cy="120" r="5" fill="#fbf3e4"/><circle cx="160" cy="120" r="5" fill="#fbf3e4"/><path d="M14 70Q70 86 126 70" stroke="#2f6b3f" stroke-width="3" fill="none"/><g fill="#f0b429"><circle cx="30" cy="77" r="4"/><circle cx="70" cy="83" r="4"/><circle cx="110" cy="77" r="4"/></g></svg>';
+const SA='<svg class="art" viewBox="0 0 140 160" role="img" aria-label="Санта"><rect x="28" y="96" width="84" height="60" rx="26" fill="#c8202f"/><rect x="28" y="124" width="84" height="10" fill="#3a0810"/><circle cx="70" cy="70" r="34" fill="#f6d7b8"/><path d="M34 74q0 60 36 60t36-60q-18 14-36 14T34 74z" fill="#fff"/><path d="M44 52Q70 -6 112 22L106 52z" fill="#c8202f"/><rect x="34" y="44" width="76" height="14" rx="7" fill="#fff"/><circle cx="108" cy="22" r="10" fill="#fff"/><circle cx="58" cy="68" r="4" fill="#3a0810"/><circle cx="82" cy="68" r="4" fill="#3a0810"/><circle cx="70" cy="80" r="7" fill="#e8a79b"/></svg>';
+function start(){i=0;sc=0;top_.hidden=true;document.body.classList.add("first");app.innerHTML='<section class="hero"><div class="frame"><div class="oval">'+goat(1)+'</div><svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><use href="#bow" width="120" height="60"/></svg></div><h1>Вгадай країну за новорічною традицією</h1><p>15 питань, після яких ти зможеш сказати «А ви знали, що…» на будь-якій святковій вечірці. Козочка перевірить, чи ти вже профі.</p><button class="btn" id="go">Поїхали!</button></section>';$("#go").onclick=show}
+function bar(n){$("#bar").style.width=(n/N*100)+"%"}
+function show(){done=false;top_.hidden=false;document.body.classList.remove("first");const q=Q[i];$("#lbl").textContent="Питання "+(i+1)+" з "+N;bar(i);
+app.innerHTML='<section class="card">'+goat(i%4,"peek")+'<h2>'+q[0]+'</h2><div class="opts" id="o"></div><div id="f"></div></section>';
+const o=$("#o");shuf([q[1]].concat(q[2])).forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.dataset.o=t;b.onclick=()=>pick(b,t);o.appendChild(b)});window.scrollTo(0,0)}
+function pick(b,t){if(done)return;done=true;const q=Q[i],ok=t===q[1];if(ok)sc++;
+document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===q[1]){x.classList.add("ok");x.textContent="✓ "+x.textContent}else if(x===b){x.classList.add("bad");x.textContent="✕ "+x.textContent}});
+$("#f").innerHTML='<div class="fb'+(ok?"":" no")+'" role="status"><b>'+(ok?"Правильно! ":"Не зовсім. ")+q[1]+".</b> "+q[3]+'</div><button class="btn" id="nx">'+(i<N-1?"Далі":"Дізнатися результат")+'</button>';
+bar(i+1);$("#nx").focus();$("#nx").onclick=()=>{i++;i<N?show():end()}}
+function end(){top_.hidden=true;let h;
+if(sc<=5)h=GR+'<h2>Ви Грінч!</h2><p>Відкрийте своє серце для різдвяних свят.</p>';
+else if(sc<=10)h=TR+'<h2>Свято вже близько</h2><p>Рекламу кока-коли ви десь бачили, тому хай свято наближається.</p>';
+else h=SA+'<h2>Санта запрошує вас на роботу</h2><p>Умови, від яких важко відмовитися:</p><ul class="jobs"><li><b>Графік.</b> Одна ніч на рік, решту часу відпустка в Лапландії.</li><li><b>Зарплата.</b> Печиво з молоком, премія у вигляді дитячих листів.</li><li><b>Транспорт.</b> Сани з оленями, паливо морква.</li><li><b>Офіс.</b> Північний полюс, дрес-код червоний.</li><li><b>Випробувальний термін.</b> Один димохід.</li><li><b>Команда.</b> Ельфи й одна коза, яка підробляє на півставки.</li></ul>';
+app.innerHTML='<section class="card res"><p class="score">Правильних відповідей: '+sc+' з '+N+'</p>'+h+'<button class="btn" id="re">Пройти ще раз</button></section>';$("#re").onclick=start;window.scrollTo(0,0)}
+start();
+</script>
+</body>
+</html>
